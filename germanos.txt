@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test: Pueblos germanos y la caída de Roma</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+    .quiz-container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #6b0000; }
+    .question { margin-bottom: 20px; }
+    .question h3 { margin-bottom: 10px; }
+    .options button { display: block; width: 100%; margin: 5px 0; padding: 10px; border: none; border-radius: 5px; background: #eee; cursor: pointer; font-size: 16px; }
+    .options button:hover { background: #ddd; }
+    .correct { background-color: #b2f7b2 !important; }
+    .incorrect { background-color: #f7b2b2 !important; }
+    img { max-width: 100%; margin: 15px 0; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Pueblos germanos y la caída de Roma</h1>
+    <img src="mapa_invasiones_germanas.jpg" alt="Mapa de las invasiones germánicas">
+
+    <div class="question">
+      <h3>1. ¿Qué significaba para los romanos la palabra “bárbaro”?</h3>
+      <div class="options">
+        <button onclick="checkAnswer(this, true)">Extranjero, tosco o inculto</button>
+        <button onclick="checkAnswer(this, false)">Ciudadano romano de provincias</button>
+        <button onclick="checkAnswer(this, false)">Aliado del Imperio en el ejército</button>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. ¿Qué emperador dividió el Imperio en Oriente y Occidente en 395?</h3>
+      <div class="options">
+        <button onclick="checkAnswer(this, false)">Constantino</button>
+        <button onclick="checkAnswer(this, true)">Teodosio</button>
+        <button onclick="checkAnswer(this, false)">Rómulo Augústulo</button>
+      </div>
+    </div>
+
+    <!-- Aquí añadirías más preguntas -->
+  </div>
+
+  <script>
+    function checkAnswer(button, isCorrect) {
+      if (isCorrect) {
+        button.classList.add("correct");
+        button.innerText = "✅ " + button.innerText;
+      } else {
+        button.classList.add("incorrect");
+        button.innerText = "❌ " + button.innerText;
+      }
+      let siblings = button.parentElement.querySelectorAll("button");
+      siblings.forEach(b => b.disabled = true);
+    }
+  </script>
+</body>
+</html>
